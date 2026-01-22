@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chocolate Links — Your Brand</title>
+  <meta name="description" content="Links for your chocolate brand — shop, contact." />
+  <style>
+    :root{
+      --bg-1: #3b2113;
+      --bg-2: #6b3f2b;
+      --accent: #f2d7b3;
+      --glass: rgba(255,255,255,0.06);
+      --glass-strong: rgba(255,255,255,0.08);
+      --btn-radius: 14px;
+      --max-width: 760px;
+      --chip-count: 12;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      min-height:100%;
+      background: radial-gradient(1200px 400px at 10% 10%, rgba(255,255,255,0.03), transparent),
+                  radial-gradient(1000px 400px at 90% 90%, rgba(0,0,0,0.18), transparent),
+                  linear-gradient(180deg,var(--bg-1), var(--bg-2));
+      display:flex;align-items:center;justify-content:center;padding:28px;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .drizzle{
+      position:fixed;inset:0;pointer-events:none;z-index:0;mix-blend-mode:overlay;opacity:0.9;
+      background-image: repeating-linear-gradient(120deg, rgba(0,0,0,0.04) 0 6px, transparent 6px 24px);
+      animation: swirl 30s linear infinite;
+      transform-origin:center;
+    }
+    @keyframes swirl{from{transform:rotate(0deg)} to{transform:rotate(360deg)}}
+
+    .chips{position:fixed;inset:0;z-index:0;pointer-events:none;}
+    .chip{position:absolute;width:18px;height:14px;border-radius:50% 60% 50% 60%/60% 50% 60% 50%;background:linear-gradient(145deg,#2b1209,#5a2e1b);box-shadow:0 3px 6px rgba(0,0,0,0.5);opacity:0.95}
+
+    .card{
+      position:relative;z-index:2;width:100%;max-width:var(--max-width);background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      border-radius:20px;padding:28px;backdrop-filter: blur(6px) saturate(1.1);box-shadow:0 8px 30px rgba(2,2,2,0.6);
+      border:1px solid rgba(255,255,255,0.04);
+    }
+
+    .header{display:flex;gap:16px;align-items:center}
+    .logo{
+      width:84px;height:84px;flex:0 0 84px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(180deg,#43271a,#2d150e);box-shadow:inset 0 2px 6px rgba(255,255,255,0.02),0 6px 18px rgba(0,0,0,0.6);
+    }
+    .brand{font-size:18px;font-weight:700}
+    .tag{font-size:13px;color:var(--accent);opacity:0.95}
+
+    .links{margin-top:18px;display:grid;gap:10px}
+    .btn{
+      display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:var(--btn-radius);text-decoration:none;font-weight:600;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);
+      color:white;cursor:pointer;transition:transform .12s ease, box-shadow .12s ease;outline:none;
+    }
+    .btn:active{transform:translateY(1px)}
+    .btn:focus{box-shadow:0 0 0 4px rgba(255,215,140,0.12);}
+    .btn .icon{width:22px;height:22px;flex-shrink:0;display:inline-grid;place-items:center}
+    .btn.secondary{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.03));border:1px solid rgba(255,255,255,0.02);}
+
+    .footer{margin-top:20px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:rgba(255,255,255,0.7)}
+
+    @media (max-width:480px){
+      .header{flex-direction:row;gap:12px}
+      .brand{font-size:16px}
+      .logo{width:72px;height:72px}
+      .card{padding:20px}
+    }
+
+    @media (min-width:1600px){
+      body{padding:60px}
+      .card{max-width:880px;padding:42px;border-radius:22px}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .drizzle, .chips {animation:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="drizzle" aria-hidden="true"></div>
+  <div class="chips" id="chips" aria-hidden="true"></div>
+
+  <main class="card" role="main" aria-labelledby="brandName">
+    <div class="header">
+      <div class="logo" aria-hidden="true">
+        <img src="https://i.ibb.co/LhtfKC9D/343.png" alt="Logo" style="width:84px;height:84px;border-radius:16px;object-fit:contain;"/>
+      </div>
+      <div>
+        <div id="brandName" class="brand">LA. Latif Ayub</div>
+        <div class="tag">LA. Luxury You Can Taste 🍫.</div>
+      </div>
+      <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+
+        <!-- Removed Copy Button Here -->
+        
+        <a id="shopBtn" href="https://latifayub.com/" class="btn" style="background:linear-gradient(180deg,#6b2f21,#3b1a11);">
+          <span class="icon">🛒</span>
+          <span>Shop</span>
+        </a>
+      </div>
+    </div>
+
+    <section class="links" aria-label="Links">
+      <div id="linksContainer"></div>
+    </section>
+
+    <section class="links" aria-label="Social Media">
+      <a class="btn" href="https://www.youtube.com/@latifayub01"><span class="icon">▶️</span><span>YouTube</span></a>
+      <a class="btn" href="https://www.tiktok.com/@la657498"><span class="icon">🎵</span><span>TikTok</span></a>
+      <a class="btn" href="https://www.facebook.com/profile.php?id=61586749679752"><span class="icon">📘</span><span>Facebook</span></a>
+      <a class="btn" href="https://www.instagram.com/latifayub01/"><span class="icon">📸</span><span>Instagram</span></a>
+      <a class="btn" href="http://wa.me/923251160111"><span class="icon">💬</span><span>WhatsApp</span></a>
+    </section>
+  </main>
+</body>
+</html>
